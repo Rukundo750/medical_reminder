@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · GoodLife Clinics</title>
+  <meta name="theme-color" content="#0f766e">
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <header class="site-header">
+      <div class="container d-flex align-items-center py-2">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="/">
+          <span class="brand-mark brand-mark-sm"><i class="bi bi-capsule-pill" aria-hidden="true"></i></span>
+          <span class="lh-sm"><span class="brand-name d-block">GoodLife Clinics</span><span class="brand-sub" data-i18n="site.tagline">Smart Medical Reminder</span></span>
+        </a>
+        <div class="ms-auto" data-prefs></div>
+      </div>
+    </header>
+
+    <main class="auth-main" id="main">
+      <div class="auth-card">
+        <div class="card-pad">
+          <h1 class="h4 mb-1" data-i18n="login.title">Sign in</h1>
+          <p class="text-body-secondary mb-4" data-i18n="login.subtitle">Welcome back. Sign in to see your reminders.</p>
+
+          <div id="login-alert" class="alert d-none" role="alert"></div>
+
+          <form id="login-form" novalidate>
+            <div class="mb-3">
+              <label for="identifier" class="form-label" data-i18n="login.identifier">Username or email</label>
+              <input type="text" class="form-control" id="identifier" name="identifier" autocomplete="username" required maxlength="150" autofocus>
+            </div>
+            <div class="mb-4">
+              <label for="password" class="form-label" data-i18n="login.password">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required maxlength="72">
+                <button class="btn btn-outline-secondary" type="button" id="toggle-pw" data-i18n-aria="login.show" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2" id="login-btn">
+              <span data-i18n="login.submit">Sign in</span>
+            </button>
+          </form>
+
+          <p class="small text-body-secondary mt-3 mb-0" data-i18n="login.forgot">Forgot your password? Contact the clinic administrator to reset it.</p>
+
+          <hr class="my-4">
+          <p class="mb-0 text-center" id="register-hint">
+            <span data-i18n="login.noAccount">New patient?</span>
+            <a href="/register.html" class="fw-semibold" data-i18n="login.createAccount">Create an account</a>
+          </p>
+
+          <details class="demo-box mt-4 d-none" id="demo-box">
+            <summary class="fw-semibold" data-i18n="login.demo">Demo accounts (local testing only)</summary>
+            <p class="mb-1 mt-2"><span data-i18n="login.demoPassword">Password for all demo accounts:</span> <code>Password@123</code></p>
+            <div class="d-flex flex-wrap gap-1" id="demo-users"></div>
+          </details>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center small text-body-secondary py-3">
+      <a href="/" class="text-body-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span data-i18n="login.back">Back to homepage</span></a>
+    </footer>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

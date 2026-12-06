@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoodLife Clinics · Smart Medical Reminder</title>
+  <meta name="description" content="GoodLife Clinics reminds patients when to take their medication, when appointments are coming up and when refills are due. Available in English, Kinyarwanda, French and Kiswahili.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="GoodLife Clinics · Smart Medical Reminder">
+  <meta property="og:description" content="Medication, appointment and refill reminders by SMS, email and in the app.">
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#main" data-i18n="nav.skip">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 me-4" href="/">
+          <span class="brand-mark brand-mark-sm"><i class="bi bi-capsule-pill" aria-hidden="true"></i></span>
+          <span class="lh-sm"><span class="brand-name d-block">GoodLife Clinics</span><span class="brand-sub" data-i18n="site.tagline">Smart Medical Reminder</span></span>
+        </a>
+        <div class="d-flex align-items-center gap-1 order-lg-last ms-auto ms-lg-0">
+          <div data-prefs></div>
+          <button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav"
+            aria-controls="site-nav" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse" id="site-nav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="#features" data-i18n="nav.features">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="#how" data-i18n="nav.how">How it works</a></li>
+            <li class="nav-item"><a class="nav-link" href="#roles" data-i18n="nav.roles">For care teams</a></li>
+            <li class="nav-item"><a class="nav-link" href="#share" data-i18n="nav.share">Share</a></li>
+          </ul>
+          <div class="d-flex flex-column flex-lg-row gap-2 py-3 py-lg-0 me-lg-2" data-guest>
+            <a class="btn btn-ghost" href="/login.html" data-i18n="nav.signIn">Sign in</a>
+            <a class="btn btn-primary" href="/register.html" data-register data-i18n="nav.register">Create account</a>
+          </div>
+          <div class="d-none py-3 py-lg-0 me-lg-2" data-member>
+            <a class="btn btn-primary" href="/app.html"><i class="bi bi-grid me-1" aria-hidden="true"></i><span data-i18n="nav.openApp">Open dashboard</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="eyebrow mb-3" data-i18n="home.eyebrow">GoodLife Clinics patient service</p>
+            <h1 class="mb-3" data-i18n="home.title">Take the right medicine at the right time.</h1>
+            <p class="lead-muted mb-4" data-i18n="home.lead">GoodLife Clinics reminds you when a dose is due, when your next appointment is coming up and when it is time to collect a refill, so your treatment stays on track between visits.</p>
+            <ul class="list-unstyled hero-points mb-4">
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span data-i18n="home.point1">Reminders by SMS, email and in the app</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span data-i18n="home.point2">Confirm each dose with a single tap</span></li>
+              <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span data-i18n="home.point3">Available in English, Kinyarwanda, French and Kiswahili</span></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2" data-guest>
+              <a class="btn btn-primary btn-lg px-4" href="/register.html" data-register data-i18n="home.ctaRegister">Create a patient account</a>
+              <a class="btn btn-outline-primary btn-lg px-4" href="/login.html" data-i18n="home.ctaSignIn">Sign in</a>
+            </div>
+            <div class="d-none" data-member>
+              <a class="btn btn-primary btn-lg px-4" href="/app.html" data-i18n="nav.openApp">Open dashboard</a>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="preview mx-auto" aria-hidden="true">
+              <div class="preview-bar">
+                <span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span>
+              </div>
+              <div class="p-3 pb-2 d-flex justify-content-between align-items-end">
+                <div>
+                  <div class="fw-semibold fs-5" data-i18n="home.preview.title">Today</div>
+                  <div class="small text-body-secondary" data-i18n="home.preview.subtitle">Your medication plan</div>
+                </div>
+                <span class="small text-body-secondary">2 / 3</span>
+              </div>
+              <div class="preview-row">
+                <span class="preview-time">08:00</span>
+                <div class="flex-grow-1 min-w-0"><div class="fw-semibold">Metformin 500 mg</div><div class="small text-body-secondary">1 tablet</div></div>
+                <span class="preview-tag tag-done"><i class="bi bi-check2"></i> <span data-i18n="home.preview.taken">Taken</span></span>
+              </div>
+              <div class="preview-row">
+                <span class="preview-time">13:00</span>
+                <div class="flex-grow-1 min-w-0"><div class="fw-semibold">Amlodipine 5 mg</div><div class="small text-body-secondary">1 tablet</div></div>
+                <span class="preview-tag tag-due" data-i18n="home.preview.due">Due now</span>
+              </div>
+              <div class="preview-row">
+                <span class="preview-time">20:00</span>
+                <div class="flex-grow-1 min-w-0"><div class="fw-semibold">Metformin 500 mg</div><div class="small text-body-secondary">1 tablet</div></div>
+                <span class="preview-tag tag-next" data-i18n="home.preview.later">Later</span>
+              </div>
+              <div class="preview-row">
+                <span class="icon-tile"><i class="bi bi-calendar2-check"></i></span>
+                <div class="flex-grow-1 min-w-0"><div class="fw-semibold" data-i18n="home.preview.appointment">Check-up appointment</div><div class="small text-body-secondary" data-i18n="home.preview.appointmentWhen">Tuesday, 10:00</div></div>
+              </div>
+              <div class="preview-row">
+                <span class="icon-tile"><i class="bi bi-arrow-repeat"></i></span>
+                <div class="flex-grow-1 min-w-0"><div class="fw-semibold" data-i18n="home.preview.refill">Refill ready for collection</div><div class="small text-body-secondary" data-i18n="home.preview.refillWhen">In 3 days</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-alt" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-2" data-i18n="home.features.eyebrow">Features</p>
+            <h2 class="h2 mb-3" id="features-title" data-i18n="home.features.title">Everything needed to follow a treatment plan</h2>
+            <p class="lead-muted mb-0" data-i18n="home.features.lead">Built around the daily routine of patients and the workflow of the clinic.</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4"><div class="feature"><span class="icon-tile"><i class="bi bi-capsule" aria-hidden="true"></i></span>
+            <h3 data-i18n="home.f1.title">Medication reminders</h3><p data-i18n="home.f1.text">Each dose is announced at the time your doctor prescribed, with the dosage and instructions.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="feature"><span class="icon-tile"><i class="bi bi-calendar-event" aria-hidden="true"></i></span>
+            <h3 data-i18n="home.f2.title">Appointment reminders</h3><p data-i18n="home.f2.text">Notices one day and a few hours before every clinic visit, so appointments are not missed.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="feature"><span class="icon-tile"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+            <h3 data-i18n="home.f3.title">Refill tracking</h3><p data-i18n="home.f3.text">The pharmacy records each refill and you are told in advance when the next one is due.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="feature"><span class="icon-tile"><i class="bi bi-check2-square" aria-hidden="true"></i></span>
+            <h3 data-i18n="home.f4.title">Dose confirmation</h3><p data-i18n="home.f4.text">Mark a dose as taken or not taken. Your doctor sees adherence without extra paperwork.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="feature"><span class="icon-tile"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+            <h3 data-i18n="home.f5.title">Private and secure</h3><p data-i18n="home.f5.text">Role-based access: patients see only their own records and doctors only their own patients.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="feature"><span class="icon-tile"><i class="bi bi-translate" aria-hidden="true"></i></span>
+            <h3 data-i18n="home.f6.title">Your language</h3><p data-i18n="home.f6.text">Use the service and receive messages in English, Kinyarwanda, French or Kiswahili.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow mb-2" data-i18n="home.how.eyebrow">How it works</p>
+        <h2 class="h2 mb-5" id="how-title" data-i18n="home.how.title">From prescription to reminder in four steps</h2>
+        <ol class="row g-4 list-unstyled mb-0">
+          <li class="col-sm-6 col-lg-3 d-flex gap-3"><span class="step-num">1</span><div><h3 class="h6 mb-1" data-i18n="home.how.s1.title">Open an account</h3><p class="text-body-secondary small mb-0" data-i18n="home.how.s1.text">Register online or at the clinic reception.</p></div></li>
+          <li class="col-sm-6 col-lg-3 d-flex gap-3"><span class="step-num">2</span><div><h3 class="h6 mb-1" data-i18n="home.how.s2.title">Your doctor prescribes</h3><p class="text-body-secondary small mb-0" data-i18n="home.how.s2.text">Medication, dose times and treatment period are entered once.</p></div></li>
+          <li class="col-sm-6 col-lg-3 d-flex gap-3"><span class="step-num">3</span><div><h3 class="h6 mb-1" data-i18n="home.how.s3.title">Receive reminders</h3><p class="text-body-secondary small mb-0" data-i18n="home.how.s3.text">By SMS, email and in the app, at the right moment.</p></div></li>
+          <li class="col-sm-6 col-lg-3 d-flex gap-3"><span class="step-num">4</span><div><h3 class="h6 mb-1" data-i18n="home.how.s4.title">Confirm and follow up</h3><p class="text-body-secondary small mb-0" data-i18n="home.how.s4.text">Your confirmations help the care team support you.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Roles -->
+    <section class="section section-alt" id="roles" aria-labelledby="roles-title">
+      <div class="container">
+        <p class="eyebrow mb-2" data-i18n="home.roles.eyebrow">For care teams</p>
+        <h2 class="h2 mb-5" id="roles-title" data-i18n="home.roles.title">One system for the whole clinic</h2>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3"><div class="role-card"><h3 data-i18n="home.roles.patient.title">Patients</h3><p data-i18n="home.roles.patient.text">See today’s doses, confirm them, and keep track of appointments and refills.</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="role-card"><h3 data-i18n="home.roles.doctor.title">Doctors</h3><p data-i18n="home.roles.doctor.text">Prescribe with dose schedules, book appointments and follow adherence.</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="role-card"><h3 data-i18n="home.roles.pharmacist.title">Pharmacists</h3><p data-i18n="home.roles.pharmacist.text">Record dispensed refills and see which prescriptions need attention.</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="role-card"><h3 data-i18n="home.roles.admin.title">Administrators</h3><p data-i18n="home.roles.admin.text">Manage accounts, reminder settings, delivery logs and the audit trail.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Share / QR -->
+    <section class="section" id="share" aria-labelledby="share-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="eyebrow mb-2" data-i18n="share.eyebrow">Share</p>
+            <h2 class="h2 mb-3" id="share-title" data-i18n="share.title">Share GoodLife Clinics</h2>
+            <p class="lead-muted" data-i18n="share.lead">Scan the code with a phone camera to open the website, or send the link to a family member or colleague.</p>
+            <div id="share-actions"></div>
+          </div>
+          <div class="col-lg-6 text-center text-lg-end">
+            <div id="share-qr"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="section-sm section-alt" data-guest>
+      <div class="container d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+          <h2 class="h4 mb-1" data-i18n="home.cta.title">Ready to stay on top of your treatment?</h2>
+          <p class="text-body-secondary mb-0" data-i18n="home.cta.text">Create your account in a minute, or sign in with the details given to you by the clinic.</p>
+        </div>
+        <div class="d-flex gap-2 flex-shrink-0">
+          <a class="btn btn-primary" href="/register.html" data-register data-i18n="nav.register">Create account</a>
+          <a class="btn btn-outline-primary" href="/login.html" data-i18n="nav.signIn">Sign in</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-mark brand-mark-sm"><i class="bi bi-capsule-pill" aria-hidden="true"></i></span>
+            <span class="brand-name">GoodLife Clinics</span>
+          </div>
+          <p class="mb-0 pe-lg-5" data-i18n="footer.about">GoodLife Clinics Smart Medical Reminder System helps patients follow their treatment with timely reminders for medication, appointments and refills.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 data-i18n="footer.product">Service</h2>
+          <ul class="list-unstyled d-grid gap-2 mb-0">
+            <li><a href="#features" data-i18n="nav.features">Features</a></li>
+            <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+            <li><a href="#share" data-i18n="nav.share">Share</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 data-i18n="footer.account">Account</h2>
+          <ul class="list-unstyled d-grid gap-2 mb-0">
+            <li><a href="/login.html" data-i18n="nav.signIn">Sign in</a></li>
+            <li data-register><a href="/register.html" data-i18n="nav.register">Create account</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h2 data-i18n="footer.contact">Clinic</h2>
+          <p class="mb-2"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i><span data-i18n="footer.address">GoodLife Clinics, Kigali, Rwanda</span></p>
+          <p class="mb-0 small" data-i18n="footer.emergency">In an emergency, call 912 or go to the nearest health facility.</p>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span id="footer-rights">© GoodLife Clinics. Academic prototype.</span>
+        <span data-i18n="footer.disclaimer">Reminders support your treatment but do not replace advice from your doctor or pharmacist.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

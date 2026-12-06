@@ -1,0 +1,7 @@
+{
+  "name": "goodlife-medical-reminder-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static HTML/CSS/Bootstrap 5/JavaScript frontend. No build step: files in public/ are served by the backend (npm start in ../backend).",
+  "license": "UNLICENSED"
+}

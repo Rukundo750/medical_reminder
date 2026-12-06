@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets / local configuration
+.env
+!.env.example
+
+# Database backups (may contain personal data)
+database/backups/*
+!database/backups/.gitkeep
+
+# Uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · GoodLife Clinics</title>
+  <meta name="theme-color" content="#0f766e">
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <header class="site-header">
+      <div class="container d-flex align-items-center py-2">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="/">
+          <span class="brand-mark brand-mark-sm"><i class="bi bi-capsule-pill" aria-hidden="true"></i></span>
+          <span class="lh-sm"><span class="brand-name d-block">GoodLife Clinics</span><span class="brand-sub" data-i18n="site.tagline">Smart Medical Reminder</span></span>
+        </a>
+        <div class="ms-auto" data-prefs></div>
+      </div>
+    </header>
+
+    <main class="auth-main" id="main">
+      <div class="auth-card wide">
+        <div class="card-pad">
+          <h1 class="h4 mb-1" data-i18n="register.title">Create your patient account</h1>
+          <p class="text-body-secondary mb-4" data-i18n="register.subtitle">Register to receive medication, appointment and refill reminders.</p>
+
+          <div id="reg-alert" class="alert d-none" role="alert"></div>
+
+          <form id="reg-form" novalidate>
+            <h2 class="h6 text-body-secondary text-uppercase small mb-3" data-i18n="register.sectionPersonal">Personal details</h2>
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6">
+                <label class="form-label" for="first_name" data-i18n="register.firstName">First name</label>
+                <input class="form-control" id="first_name" name="first_name" autocomplete="given-name" required maxlength="80">
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="last_name" data-i18n="register.lastName">Last name</label>
+                <input class="form-control" id="last_name" name="last_name" autocomplete="family-name" required maxlength="80">
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="email" data-i18n="register.email">Email</label>
+                <input class="form-control" type="email" id="email" name="email" autocomplete="email" required maxlength="150">
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="phone"><span data-i18n="register.phone">Phone number</span> <span class="text-body-secondary fw-normal">(<span data-i18n="register.optional">optional</span>)</span></label>
+                <input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" maxlength="20" aria-describedby="phone-help">
+                <div class="form-text" id="phone-help" data-i18n="register.phoneHelp">Used for SMS reminders, e.g. +250 788 123 456.</div>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="date_of_birth"><span data-i18n="register.dob">Date of birth</span> <span class="text-body-secondary fw-normal">(<span data-i18n="register.optional">optional</span>)</span></label>
+                <input class="form-control" type="date" id="date_of_birth" name="date_of_birth" autocomplete="bday">
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="gender" data-i18n="register.gender">Gender</label>
+                <select class="form-select" id="gender" name="gender">
+                  <option value="" data-i18n="register.genderNone">Prefer not to say</option>
+                  <option value="female" data-i18n="register.female">Female</option>
+                  <option value="male" data-i18n="register.male">Male</option>
+                  <option value="other" data-i18n="register.other">Other</option>
+                </select>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <h2 class="h6 text-body-secondary text-uppercase small mb-3" data-i18n="register.sectionAccount">Account</h2>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="username" data-i18n="register.username">Username</label>
+                <input class="form-control" id="username" name="username" autocomplete="username" required maxlength="50" aria-describedby="username-help">
+                <div class="form-text" id="username-help" data-i18n="register.usernameHelp">3–50 letters, numbers, dots, dashes or underscores.</div>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="language" data-i18n="register.language">Preferred language for messages</label>
+                <select class="form-select" id="language" name="language">
+                  <option value="en" lang="en">English</option>
+                  <option value="rw" lang="rw">Ikinyarwanda</option>
+                  <option value="fr" lang="fr">Français</option>
+                  <option value="sw" lang="sw">Kiswahili</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="password" data-i18n="register.password">Password</label>
+                <input class="form-control" type="password" id="password" name="password" autocomplete="new-password" required maxlength="72" aria-describedby="pw-help">
+                <div class="password-meter mt-2" aria-hidden="true"><span id="pw-meter"></span></div>
+                <div class="form-text" id="pw-help"><span data-i18n="register.passwordHelp">At least 8 characters with an uppercase letter, a lowercase letter and a number.</span> <strong id="pw-label"></strong></div>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="confirm_password" data-i18n="register.confirm">Confirm password</label>
+                <input class="form-control" type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required maxlength="72">
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="accept_privacy" name="accept_privacy" required>
+              <label class="form-check-label small" for="accept_privacy" data-i18n="register.privacy">I agree that GoodLife Clinics stores my contact details to send me health reminders.</label>
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2" id="reg-btn" data-i18n="register.submit">Create account</button>
+          </form>
+
+          <p class="mb-0 mt-4 text-center">
+            <span data-i18n="register.haveAccount">Already have an account?</span>
+            <a href="/login.html" class="fw-semibold" data-i18n="register.signIn">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center small text-body-secondary py-3">
+      <a href="/" class="text-body-secondary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span data-i18n="login.back">Back to homepage</span></a>
+    </footer>
+  </div>
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>
