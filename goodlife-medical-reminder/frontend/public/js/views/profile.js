@@ -41,6 +41,7 @@ export default async function profile(ctx) {
         const res = await api.put('/patients/me', formData(form));
         toast(res.message);
       });
+      await profile(ctx); // show the saved values straight away
     } catch (err) { showErrors(form, err); }
   });
 }

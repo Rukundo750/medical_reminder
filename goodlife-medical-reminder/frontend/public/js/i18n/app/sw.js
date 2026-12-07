@@ -243,6 +243,7 @@ export default {
   'dash.dispensed': 'Imetolewa',
   'dash.adminTitle': 'Dashibodi ya msimamizi',
   'dash.adminSub': 'Takwimu za mfumo mzima na shughuli za karibuni.',
+  'dash.quick': 'Vitendo vya haraka',
   'dash.emailOff': 'Utumaji wa barua pepe bado haujawekwa, kwa hiyo arifa za barua pepe zinarekodiwa kama zilizorukwa. SMS ni za majaribio. Fungua Mipangilio ya mfumo kuangalia barua pepe.',
   'dash.users': 'Watumiaji waliosajiliwa',
   'dash.patients': 'Wagonjwa',

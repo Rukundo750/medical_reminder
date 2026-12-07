@@ -27,7 +27,7 @@ function fieldsHtml(fields, values) {
         <label class="form-check-label" for="${key}">${t(f.label)}</label></div>`;
     }
     return html`<div class="mb-3"><label class="form-label" for="${key}">${t(f.label)}</label>
-      <input class="form-control" type="${f.type}" id="${key}" name="${key}" value="${v}" ${f.optional ? '' : 'required'} ${f.type === 'url' ? 'placeholder="https://"' : ''}>
+      <input class="form-control" type="${f.type}" id="${key}" name="${key}" value="${v}" ${f.optional ? '' : 'required'} placeholder="${f.type === 'url' ? 'https://' : ''}">
       ${f.help ? html`<div class="form-text">${t(f.help)}</div>` : ''}</div>`;
   });
 }

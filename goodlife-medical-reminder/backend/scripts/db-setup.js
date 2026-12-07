@@ -19,7 +19,7 @@ async function main() {
   const withSeed = !process.argv.includes('--no-seed');
   const conn = await mysql.createConnection({
     host: env.db.host, port: env.db.port, user: env.db.user, password: env.db.password,
-    multipleStatements: true,
+    multipleStatements: true, ssl: env.db.ssl,
   });
   try {
     await conn.query('SET time_zone = ?', [utcOffset()]);

@@ -1,0 +1,55 @@
+# Render blueprint for GoodLife Clinics - Smart Medical Reminder System.
+# Render does not host MySQL: create a MySQL database elsewhere (e.g. Aiven,
+# Railway, TiDB Cloud) and enter its details in the Render dashboard.
+# Secrets (sync: false) are typed into Render, never committed to Git.
+services:
+  - type: web
+    name: goodlife-medical-reminder
+    runtime: node
+    plan: free
+    rootDir: goodlife-medical-reminder/backend
+    buildCommand: npm ci --omit=dev
+    # db:init only creates tables in an EMPTY database; db:migrate keeps data.
+    startCommand: npm run start:hosted
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: APP_TIMEZONE
+        value: Africa/Kigali
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        sync: false
+      - key: PUBLIC_SITE_URL
+        sync: false
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_FROM_ADDRESS
+        sync: false
+      - key: EMAIL_FROM_NAME
+        value: GoodLife Clinics

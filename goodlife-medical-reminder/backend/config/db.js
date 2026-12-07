@@ -12,6 +12,7 @@ const pool = mysql.createPool({
   user: env.db.user,
   password: env.db.password,
   database: env.db.database,
+  ssl: env.db.ssl,
   waitForConnections: true,
   connectionLimit: 10,
   // Return DATE/DATETIME as plain strings in clinic local time (no JS Date conversion).

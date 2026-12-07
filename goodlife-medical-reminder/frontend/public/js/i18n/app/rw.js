@@ -243,6 +243,7 @@ export default {
   'dash.dispensed': 'Watanzwe',
   'dash.adminTitle': 'Imbonerahamwe y’umuyobozi',
   'dash.adminSub': 'Imibare ya sisitemu yose n’ibikorwa bya vuba.',
+  'dash.quick': 'Ibikorwa byihuse',
   'dash.emailOff': 'Kohereza imeyili ntibirashyirwaho, bityo ubutumwa bwa imeyili bwandikwa nk’ubwasimbutswe. SMS ni igerageza. Fungura Igenamiterere rya sisitemu urebe imeyili.',
   'dash.users': 'Abakoresha banditswe',
   'dash.patients': 'Abarwayi',

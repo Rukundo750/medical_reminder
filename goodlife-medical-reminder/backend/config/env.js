@@ -26,6 +26,15 @@ const env = {
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'goodlife_medical_reminder',
+    // Hosted MySQL (Aiven, TiDB Cloud, Railway...) usually requires TLS: set DB_SSL=true.
+    // DB_SSL_CA: the provider's CA certificate (PEM text) when it is not a public CA.
+    // DB_SSL_REJECT_UNAUTHORIZED=false: encrypt without verifying the certificate (last resort).
+    ssl: process.env.DB_SSL === 'true'
+      ? {
+        rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false',
+        ...(process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA.replace(/\\n/g, '\n') } : {}),
+      }
+      : undefined,
   },
 
   scheduler: {

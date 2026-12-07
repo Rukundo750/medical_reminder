@@ -15,7 +15,7 @@ const DIR = path.join(__dirname, '..', '..', 'database', 'migrations');
 async function main() {
   const conn = await mysql.createConnection({
     host: env.db.host, port: env.db.port, user: env.db.user, password: env.db.password,
-    database: env.db.database, multipleStatements: true,
+    database: env.db.database, multipleStatements: true, ssl: env.db.ssl,
   });
   try {
     await conn.query(`CREATE TABLE IF NOT EXISTS schema_migrations (

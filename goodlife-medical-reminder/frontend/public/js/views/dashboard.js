@@ -2,17 +2,26 @@
 import { api } from '../core/api.js';
 import {
   html, mount, $$, badge, card, statCard, table, emptyState, fmtDate, fmtDateTime, fullName, drName, statusLabel, toast, t,
+  barList, applyBars, todayISO,
 } from '../core/ui.js';
 import { completeRefillModal, refillModal } from './forms.js';
 
 const patientCell = (r) => html`<div class="fw-medium">${fullName(r.patient_first_name, r.patient_last_name)}</div>
   <div class="small text-body-secondary">${r.patient_number}</div>`;
 
-const header = (title, subtitle) => html`<div class="mb-4"><h1 class="page-title mb-1">${title}</h1>
-  <p class="text-body-secondary mb-0">${subtitle}</p></div>`;
+/** Welcome banner: greeting, today's date and the role's quick actions ([href, icon, labelKey]). */
+const header = (title, subtitle, actions = []) => html`<section class="dash-hero mb-4">
+  <div class="dash-hero-text">
+    <div class="dash-hero-date"><i class="bi bi-calendar3" aria-hidden="true"></i> ${fmtDate(todayISO())}</div>
+    <h1 class="dash-hero-title">${title}</h1>
+    <p class="dash-hero-sub">${subtitle}</p>
+  </div>
+  ${actions.length ? html`<nav class="dash-hero-actions" aria-label="${t('dash.quick')}">${actions.map(([href, icon, key]) => html`
+    <a class="btn btn-hero" href="${href}"><i class="bi bi-${icon}" aria-hidden="true"></i><span>${t(key)}</span></a>`)}</nav>` : ''}
+</section>`;
 
 const viewAll = (href, key = 'ui.viewAll') => html`<a href="${href}" class="small">${t(key)}</a>`;
-const actionLabel = (action) => statusLabel(action);
+const actionLabel = (action) => { const k = `action.${action}`; const v = t(k); return v === k ? statusLabel(action) : v; };
 
 // ------------------------------------------------------------------ patient
 function responseButtons(r) {
@@ -38,7 +47,7 @@ async function patientDashboard(ctx, d) {
   const sub = [t('dash.patientSub', { no: p.patient_number })];
   if (p.doctor_first_name) sub.push(t('dash.patientDoctor', { doctor: drName(p.doctor_first_name, p.doctor_last_name) }));
   mount(ctx.el, html`
-    ${header(t('dash.hello', { name: p.first_name }), sub.join(' · '))}
+    ${header(t('dash.hello', { name: p.first_name }), sub.join(' · '), [['#/my-medications', 'capsule', 'nav.myMedications'], ['#/refills', 'arrow-repeat', 'nav.refills'], ['#/appointments', 'calendar-event', 'nav.appointments']])}
     <div class="row g-3 mb-4">
       <div class="col-6 col-xl-3">${statCard(t('dash.todayDoses'), d.todaySchedule.length, 'capsule', 'primary', '#/my-medications')}</div>
       <div class="col-6 col-xl-3">${statCard(t('dash.awaiting'), d.awaitingResponse.length, 'hourglass-split', 'warning')}</div>
@@ -112,7 +121,7 @@ export { responseButtons };
 // ------------------------------------------------------------------ doctor
 function doctorDashboard(ctx, d) {
   mount(ctx.el, html`
-    ${header(t('dash.welcomeDr', { name: ctx.user.last_name }), t('dash.doctorSub'))}
+    ${header(t('dash.welcomeDr', { name: ctx.user.last_name }), t('dash.doctorSub'), [['#/patients', 'person-vcard', 'nav.myPatients'], ['#/prescriptions', 'prescription2', 'nav.prescriptions'], ['#/appointments', 'calendar-event', 'nav.appointments']])}
     <div class="row g-3 mb-4">
       <div class="col-sm-4">${statCard(t('dash.assignedPatients'), d.stats.assignedPatients, 'people', 'primary', '#/patients')}</div>
       <div class="col-sm-4">${statCard(t('dash.activeRx'), d.stats.activePrescriptions, 'prescription2', 'success', '#/prescriptions')}</div>
@@ -149,12 +158,12 @@ function pharmacistDashboard(ctx, d) {
   const refillTable = (rows, empty, withAction) => table([
     { label: t('f.due'), render: (r) => fmtDate(r.expected_refill_date) },
     { label: t('f.patient'), render: patientCell },
-    { label: t('f.medication'), render: (r) => html`${r.medication_name} ${r.medication_strength || ''}${r.medication_available ? '' : html` <span class="badge text-bg-danger">${t('status.outOfStock')}</span>`}` },
+    { label: t('f.medication'), render: (r) => html`${r.medication_name} ${r.medication_strength || ''}${r.medication_available ? '' : html` <span class="badge badge-dot text-bg-danger">${t('status.outOfStock')}</span>`}` },
     ...(withAction ? [{ label: '', class: 'text-end', render: (r) => html`<button class="btn btn-sm btn-success" data-complete="${r.id}"><i class="bi bi-check2-circle" aria-hidden="true"></i> ${t('dash.dispensed')}</button>` }] : []),
   ], rows, { empty });
 
   mount(ctx.el, html`
-    ${header(t('dash.welcome', { name: ctx.user.first_name }), t('dash.pharmacistSub'))}
+    ${header(t('dash.welcome', { name: ctx.user.first_name }), t('dash.pharmacistSub'), [['#/refills', 'arrow-repeat', 'nav.refills'], ['#/prescriptions', 'prescription2', 'nav.prescriptions'], ['#/medications', 'capsule', 'nav.medications']])}
     <div class="row g-3 mb-4">
       <div class="col-6 col-xl">${statCard(t('dash.availableMeds'), `${s.availableMedications}/${s.medications}`, 'capsule', 'primary', '#/medications')}</div>
       <div class="col-6 col-xl">${statCard(t('dash.needingReview'), s.prescriptionsNeedingReview, 'clipboard-check', 'info')}</div>
@@ -191,7 +200,7 @@ async function adminDashboard(ctx, d) {
   const s = d.stats;
   const statusRows = Object.entries(d.remindersByStatus).map(([status, total]) => ({ status, total }));
   mount(ctx.el, html`
-    ${header(t('dash.adminTitle'), t('dash.adminSub'))}
+    ${header(t('dash.adminTitle'), t('dash.adminSub'), [['#/users', 'people', 'nav.users'], ['#/patients', 'person-vcard', 'nav.patients'], ['#/settings', 'gear', 'nav.settings']])}
     ${d.emailConfigured ? '' : html`<div class="alert alert-info d-flex gap-2 align-items-start py-2"><i class="bi bi-envelope-exclamation mt-1" aria-hidden="true"></i>
       <div>${t('dash.emailOff')} <a href="#/settings" class="alert-link">${t('nav.settings')}</a></div></div>`}
     <div class="row g-3 mb-4">
@@ -205,16 +214,12 @@ async function adminDashboard(ctx, d) {
       <div class="col-6 col-lg-3">${statCard(t('dash.failedNotifs'), s.failedNotifications, 'exclamation-triangle', 'danger', '#/notifications?status=failed')}</div>
     </div>
     <div class="row g-3">
-      <div class="col-lg-4">${card(t('dash.remindersByStatus'), table([
-        { label: t('f.status'), render: (r) => badge(r.status) }, { label: t('f.count'), class: 'text-end', render: (r) => r.total },
-      ], statusRows, { empty: t('dash.noRemindersYet') }), { icon: 'alarm' })}</div>
+      <div class="col-lg-4">${card(t('dash.remindersByStatus'), barList(statusRows.map((r) => ({ label: badge(r.status), value: r.total, title: `${statusLabel(r.status)}: ${r.total}` })), { empty: t('dash.noRemindersYet') }), { icon: 'alarm' })}</div>
       <div class="col-lg-4">${card(t('dash.notifAttempts'), table([
         { label: t('f.channel'), render: (r) => badge(r.channel) }, { label: t('f.status'), render: (r) => badge(r.status) },
         { label: t('f.count'), class: 'text-end', render: (r) => r.total },
       ], d.notificationsByChannel, { empty: t('dash.noNotifs') }), { icon: 'send' })}</div>
-      <div class="col-lg-4">${card(t('dash.activity7'), table([
-        { label: t('f.action'), render: (r) => actionLabel(r.action) }, { label: t('f.count'), class: 'text-end', render: (r) => r.total },
-      ], d.activitySummary, { empty: t('dash.noActivity') }), { icon: 'bar-chart' })}</div>
+      <div class="col-lg-4">${card(t('dash.activity7'), barList(d.activitySummary.map((r) => ({ label: actionLabel(r.action), value: r.total, title: `${actionLabel(r.action)}: ${r.total}` })), { empty: t('dash.noActivity') }), { icon: 'bar-chart' })}</div>
       <div class="col-12">${card(t('dash.recentActivity'), table([
         { label: t('f.time'), class: 'text-nowrap', render: (l) => fmtDateTime(l.created_at) },
         { label: t('f.user'), render: (l) => (l.username ? html`${l.username} ${badge(l.role)}` : html`<span class="text-body-secondary">${t('ui.system')}</span>`) },
@@ -222,6 +227,7 @@ async function adminDashboard(ctx, d) {
         { label: t('f.details'), render: (l) => html`<span class="small">${l.details || ''}</span>` },
       ], d.recentActivity), { icon: 'journal-text', action: viewAll('#/activity') })}</div>
     </div>`);
+  applyBars(ctx.el);
 }
 
 async function render(ctx) {

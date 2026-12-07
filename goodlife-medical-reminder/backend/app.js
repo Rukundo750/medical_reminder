@@ -49,6 +49,7 @@ const sessionStore = new MySQLStore({
   user: env.db.user,
   password: env.db.password,
   database: env.db.database,
+  ssl: env.db.ssl,
   clearExpired: true,
   checkExpirationInterval: 15 * 60 * 1000,
   expiration: env.session.maxAgeMs,

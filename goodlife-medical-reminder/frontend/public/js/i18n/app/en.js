@@ -243,6 +243,7 @@ export default {
   'dash.dispensed': 'Dispensed',
   'dash.adminTitle': 'Administrator dashboard',
   'dash.adminSub': 'System-wide statistics and recent activity.',
+  'dash.quick': 'Quick actions',
   'dash.emailOff': 'Email delivery is not configured yet, so email notifications are recorded as skipped. SMS is simulated. Open System settings to check email.',
   'dash.users': 'Registered users',
   'dash.patients': 'Patients',

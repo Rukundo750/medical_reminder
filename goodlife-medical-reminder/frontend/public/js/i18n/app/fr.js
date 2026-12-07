@@ -243,6 +243,7 @@ export default {
   'dash.dispensed': 'Délivré',
   'dash.adminTitle': "Tableau de bord de l'administrateur",
   'dash.adminSub': 'Statistiques globales et activité récente.',
+  'dash.quick': 'Actions rapides',
   'dash.emailOff': "L'envoi d'e-mails n'est pas encore configuré : les notifications par e-mail sont donc marquées comme ignorées. Les SMS sont simulés. Ouvrez les paramètres du système pour vérifier l'e-mail.",
   'dash.users': 'Utilisateurs inscrits',
   'dash.patients': 'Patients',

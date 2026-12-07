@@ -84,7 +84,7 @@ export function statusLabel(status) {
 
 export function badge(status, label) {
   const color = BADGE[status] || 'secondary';
-  return html`<span class="badge text-bg-${color}">${label || statusLabel(status)}</span>`;
+  return html`<span class="badge badge-dot text-bg-${color}">${label || statusLabel(status)}</span>`;
 }
 
 // ---------------------------------------------------------------- feedback
@@ -104,16 +104,16 @@ export function toast(message, type = 'success') {
   mount(el, html`<div class="d-flex"><div class="toast-body">${message}</div>
     <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="${t('ui.close')}"></button></div>`);
   box.appendChild(el);
-  const t = new window.bootstrap.Toast(el, { delay: type === 'error' ? 7000 : 4000 });
+  const bsToast = new window.bootstrap.Toast(el, { delay: type === 'error' ? 7000 : 4000 });
   el.addEventListener('hidden.bs.toast', () => el.remove());
-  t.show();
+  bsToast.show();
 }
 
 export const spinner = () => html`<div class="text-center py-5 text-body-secondary"><div class="spinner-border spinner-border-sm" role="status"></div>
   <div class="mt-2 small">${t('ui.loading')}</div></div>`;
 
-export const emptyState = (text, icon = 'inbox') => html`<div class="text-center text-body-secondary py-5">
-  <i class="bi bi-${icon} fs-2 d-block mb-2 opacity-50" aria-hidden="true"></i>${text}</div>`;
+export const emptyState = (text, icon = 'inbox') => html`<div class="empty-state">
+  <span class="empty-icon"><i class="bi bi-${icon}" aria-hidden="true"></i></span><div>${text}</div></div>`;
 
 export function errorBox(err) {
   return html`<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-2"></i>${err.message || err}</div>`;
@@ -331,16 +331,35 @@ export function exportCsv(filename, columns, rows) {
 }
 
 export function statCard(label, value, icon, color = 'primary', href) {
-  const inner = html`<div class="card stat-card h-100 border-0 shadow-sm"><div class="card-body d-flex align-items-center">
-      <div class="stat-icon bg-${color}-subtle text-${color}-emphasis me-3"><i class="bi bi-${icon}" aria-hidden="true"></i></div>
-      <div class="min-w-0"><div class="fs-4 fw-semibold lh-1">${value ?? 0}</div><div class="small text-body-secondary mt-1">${label}</div></div>
+  const inner = html`<div class="card stat-card stat-${color} h-100${href ? ' stat-link' : ''}"><div class="card-body d-flex align-items-center">
+      <div class="stat-icon me-3"><i class="bi bi-${icon}" aria-hidden="true"></i></div>
+      <div class="min-w-0 flex-grow-1"><div class="stat-value">${value ?? 0}</div><div class="stat-label">${label}</div></div>
+      ${href ? html`<i class="bi bi-arrow-up-right stat-go" aria-hidden="true"></i>` : ''}
     </div></div>`;
-  return href ? html`<a href="${href}" class="text-reset text-decoration-none">${inner}</a>` : inner;
+  return href ? html`<a href="${href}" class="text-reset text-decoration-none d-block h-100">${inner}</a>` : inner;
 }
 
 export function card(title, body, { action, icon } = {}) {
-  return html`<div class="card border-0 shadow-sm h-100">
-    <div class="card-header d-flex justify-content-between align-items-center">
-      <h2 class="h6 mb-0">${icon ? html`<i class="bi bi-${icon} me-2 text-primary"></i>` : ''}${title}</h2>${action || ''}</div>
+  return html`<div class="card h-100">
+    <div class="card-header d-flex justify-content-between align-items-center gap-2">
+      <h2 class="card-title-sm mb-0">${icon ? html`<span class="card-icon"><i class="bi bi-${icon}" aria-hidden="true"></i></span>` : ''}${title}</h2>${action || ''}</div>
     <div class="card-body">${body}</div></div>`;
+}
+
+/**
+ * Horizontal bar list (one series, one hue): label, thin bar, value.
+ * rows: [{ label (html|string), value, title }]. Values are in text colour;
+ * the label carries identity, so colour is never the only cue.
+ */
+export function barList(rows, { empty } = {}) {
+  if (!rows.length) return emptyState(empty || t('ui.noRecords'));
+  const max = Math.max(...rows.map((r) => Number(r.value) || 0), 1);
+  return html`<ul class="bar-list">${rows.map((r) => html`<li title="${r.title || ''}">
+    <div class="bar-head"><span class="bar-label">${r.label}</span><span class="bar-value">${r.value}</span></div>
+    <div class="bar-track"><span class="bar-fill w-pct" data-pct="${Math.round(((Number(r.value) || 0) / max) * 100)}"></span></div></li>`)}</ul>`;
+}
+
+/** Apply data-pct widths (CSP forbids inline style attributes, but CSSOM is allowed). */
+export function applyBars(root) {
+  root.querySelectorAll('.bar-fill[data-pct]').forEach((el) => { el.style.width = `${Math.max(2, +el.dataset.pct)}%`; });
 }
